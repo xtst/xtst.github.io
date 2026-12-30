@@ -1,0 +1,1085 @@
+{%- assign L = page.lang_key | default: 'en' -%}
+{%- assign home = site.data.home -%}
+{%- assign meta = home.pages[L] -%}
+{%- assign t = home.ui[L] -%}
+{%- if L == 'zh' -%}{%- assign other = 'en' -%}{%- else -%}{%- assign other = 'zh' -%}{%- endif -%}
+{%- assign photo_url = home.photo | prepend: '/assets/img/' | absolute_url -%}
+<!doctype html>
+<html lang="{{ meta.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ meta.title }}</title>
+    <meta name="description" content="{{ meta.description | strip_newlines | strip | escape }}">
+    <meta name="keywords" content="{{ meta.keywords | strip_newlines | strip | escape }}">
+    <meta name="author" content="Tong Xin (辛统)">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="{{ meta.url | absolute_url }}">
+    <link rel="alternate" hreflang="en" href="{{ home.pages.en.url | absolute_url }}">
+    <link rel="alternate" hreflang="zh-CN" href="{{ home.pages.zh.url | absolute_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ home.pages.en.url | absolute_url }}">
+    {% if site.google_site_verification %}
+      <meta name="google-site-verification" content="{{ site.google_site_verification }}">
+    {% endif %}
+    {% if site.bing_site_verification %}
+      <meta name="msvalidate.01" content="{{ site.bing_site_verification }}">
+    {% endif %}
+    {% if site.baidu_site_verification %}
+      <meta name="baidu-site-verification" content="{{ site.baidu_site_verification }}">
+    {% endif %}
+    {% comment %}
+      Icon files rather than a data: URI, so that search engines can fetch the icon shown next to
+      the result. favicon.ico and apple-touch-icon.png sit at the site root, where browsers also
+      look for them without a link tag.
+    {% endcomment %}
+    <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48">
+    <link rel="icon" href="{{ '/assets/icons/favicon.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="icon" href="{{ '/assets/icons/favicon-192.png' | relative_url }}" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Tong Xin (辛统)">
+    <meta property="og:title" content="{{ meta.title }}">
+    <meta property="og:description" content="{{ meta.description | strip_newlines | strip | escape }}">
+    <meta property="og:url" content="{{ meta.url | absolute_url }}">
+    <meta property="og:image" content="{{ photo_url }}">
+    <meta property="og:locale" content="{{ meta.og_locale }}">
+    <meta property="og:locale:alternate" content="{{ home.pages[other].og_locale }}">
+    <meta property="profile:first_name" content="Tong">
+    <meta property="profile:last_name" content="Xin">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ meta.title }}">
+    <meta name="twitter:description" content="{{ meta.description | strip_newlines | strip | escape }}">
+    <meta name="twitter:image" content="{{ photo_url }}">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "{{ meta.url | absolute_url }}",
+        "name": {{ meta.title | jsonify }},
+        "inLanguage": "{{ meta.lang }}",
+        "dateModified": "{{ site.time | date_to_xmlschema }}",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "{{ '/' | absolute_url }}#person",
+          "name": "Tong Xin",
+          "alternateName": ["辛统", "Xin Tong", "Tong XIN"],
+          "givenName": "Tong",
+          "familyName": "Xin",
+          "url": "{{ '/' | absolute_url }}",
+          "image": "{{ photo_url }}",
+          "description": {{ meta.description | strip_newlines | strip | jsonify }},
+          "jobTitle": "PhD Student",
+          "affiliation": {
+            "@type": "ResearchOrganization",
+            "name": "Institute of Parallel and Distributed Systems (IPADS)",
+            "alternateName": "上海交通大学并行与分布式系统研究所",
+            "url": "https://ipads.se.sjtu.edu.cn/",
+            "parentOrganization": {
+              "@type": "CollegeOrUniversity",
+              "name": "Shanghai Jiao Tong University",
+              "alternateName": "上海交通大学",
+              "url": "https://www.sjtu.edu.cn/"
+            }
+          },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "Shanghai Jiao Tong University", "alternateName": "上海交通大学" },
+          "knowsAbout": ["Operating systems", "Machine learning systems", "LLM inference", "LLM reinforcement learning", "Crash consistency", "File systems"],
+          "sameAs": [
+            "https://github.com/{{ site.data.socials.github_username }}",
+            "https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}",
+            "https://www.semanticscholar.org/author/Tong-Xin/{{ site.data.socials.semanticscholar_id }}",
+            "https://orcid.org/{{ site.data.socials.orcid_id }}",
+            "{{ site.data.socials.x.url }}",
+            "{{ site.data.socials.zhihu.url }}",
+            "{{ site.data.socials.xiaohongshu.url }}"
+          ]
+        }
+      }
+    </script>
+
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+
+    {% comment %}
+      The banner's stylesheet comes from cdn.jsdelivr.net, which is often slow or unreachable from
+      mainland China. Preloading it keeps it from blocking the first render of the page.
+    {% endcomment %}
+    {% if site.enable_cookie_consent %}
+      <link
+        rel="preload"
+        as="style"
+        href="{{ site.third_party_libraries.vanilla-cookieconsent.url.css }}"
+        integrity="{{ site.third_party_libraries.vanilla-cookieconsent.integrity.css }}"
+        crossorigin="anonymous"
+        onload="this.onload=null;this.rel='stylesheet'"
+      >
+    {% endif %}
+
+    <style>
+      :root {
+        --ink: #1b1f24;
+        --text: #30363d;
+        --muted: #636c76;
+        --faint: #6e7781; /* 4.55:1 on white, the WCAG AA minimum for 13px text */
+        --line: #e3e6ea;
+        --soft: #f5f6f8;
+        --link: #1a4f9c;
+        --link-hover: #0b3470;
+        --font:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+          'Noto Sans CJK SC', sans-serif;
+        --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        color: var(--text);
+        background: #fff;
+        font-family: var(--font);
+        font-size: 15px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--link);
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: var(--link-hover);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      /* Links inside running text get a light underline, so that they do not rely on color alone
+         (WCAG 1.4.1). Rows of links, paper titles, and paper links keep no underline. */
+      .meta-line a,
+      .bio a,
+      .rows a {
+        text-decoration: underline;
+        text-decoration-color: rgba(26, 79, 156, 0.35);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      .meta-line a:hover,
+      .bio a:hover,
+      .rows a:hover {
+        text-decoration-color: currentColor;
+      }
+
+      strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      a strong {
+        color: inherit;
+      }
+
+      .venue-name {
+        padding: 0 3px;
+        border-radius: 3px;
+        color: #7a2e0e;
+        background: #fdecc8;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .icon {
+        width: 1em;
+        height: 1em;
+        flex: none;
+      }
+
+      .page {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 44px 32px 32px;
+        position: relative;
+      }
+
+      .lang-switch {
+        position: absolute;
+        top: 14px;
+        right: 32px;
+        font-size: 14px;
+      }
+
+      /* Header */
+      .intro {
+        display: grid;
+        grid-template-columns: 168px minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+
+      .photo img {
+        width: 168px;
+        height: 196px;
+        border-radius: 4px;
+        object-fit: cover;
+        object-position: 50% 30%;
+        background: var(--soft);
+      }
+
+      .intro h1 {
+        margin: -4px 0 4px;
+        color: var(--ink);
+        font-size: 26px;
+        font-weight: 650;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+
+      .intro h1 span {
+        margin-left: 6px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .meta-line {
+        margin: 0;
+        color: var(--text);
+        font-size: 15px;
+      }
+
+      .meta-line + .meta-line {
+        margin-top: 1px;
+      }
+
+      .contact {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* 14px and 5px separators keep the row, with "CV (中文)", on one line in the 620px column; if it
+         still wraps, balance splits it into two lines of similar length. */
+      .links {
+        margin: 6px 0 0;
+        font-size: 14px;
+        text-wrap: balance;
+      }
+
+      .link-item {
+        white-space: nowrap;
+      }
+
+      /* "CV (中文)" / "简历（English）": the parentheses around the other language's CV are gray. */
+      .cv-other {
+        color: var(--muted);
+      }
+
+      .links .sep,
+      .pub-links .sep {
+        margin: 0 5px;
+        color: #c0c5cb;
+      }
+
+      .photo {
+        grid-row: span 2;
+      }
+
+      .bio {
+        grid-column: 2;
+        margin-top: -14px;
+        line-height: 1.5;
+      }
+
+      .bio p {
+        margin: 0 0 8px;
+      }
+
+      /* Research directions: a thin rule on the left, and the title on a line of its own. */
+      .bio ul {
+        margin: 8px 0 10px;
+        padding-left: 0;
+        list-style: none;
+      }
+
+      .bio li {
+        margin: 10px 0;
+        padding: 1px 0 1px 12px;
+        border-left: 3px solid rgba(26, 79, 156, 0.35);
+      }
+
+      .bio li > strong:first-child {
+        display: block;
+        margin-bottom: 1px;
+      }
+
+      /* Sections */
+      section {
+        margin-top: 26px;
+        scroll-margin-top: 16px;
+      }
+
+      h2 {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0 0 8px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink);
+        font-size: 18px;
+        font-weight: 650;
+        line-height: 1.3;
+      }
+
+      h2 small {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 400;
+      }
+
+      h3.group {
+        margin: 14px 0 4px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      h3.group:first-of-type {
+        margin-top: 4px;
+      }
+
+      /* Dated rows: news, talks, experience, education, awards */
+      .rows {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .rows > li {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        align-items: baseline;
+        gap: 14px;
+        padding: 3px 0;
+        line-height: 1.5;
+      }
+
+      .when {
+        color: var(--muted);
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .rows .sub {
+        display: block;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .js .rows.collapsible:not(.show-all) > li.older {
+        display: none;
+      }
+
+      .more {
+        display: none;
+        margin: 2px 0 0 118px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--link);
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .js .more {
+        display: inline-block;
+      }
+
+      .more:hover {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      /* Publications */
+      .pubs ol.bibliography {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .pubs h2.bibliography {
+        display: none;
+      }
+
+      .pub {
+        display: grid;
+        grid-template-columns: 184px minmax(0, 1fr);
+        gap: 20px;
+        padding: 9px 0;
+        scroll-margin-top: 16px;
+      }
+
+      .pub.lead {
+        margin: 2px -12px;
+        padding: 9px 12px;
+        border-radius: 4px;
+        background: #fffbeb;
+      }
+
+      .pub:target {
+        margin: 2px -12px;
+        padding: 9px 12px;
+        border-radius: 4px;
+        box-shadow: inset 3px 0 0 #d97706;
+      }
+
+      .pub-side {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding-top: 1px;
+      }
+
+      .venue {
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: 0.01em;
+      }
+
+      .thumb {
+        display: block;
+        width: 100%;
+        aspect-ratio: 2 / 1;
+        padding: 3px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #fff;
+        cursor: zoom-in;
+      }
+
+      .thumb:hover {
+        border-color: #c4c9cf;
+      }
+
+      .thumb picture,
+      .thumb img {
+        width: 100%;
+        height: 100%;
+      }
+
+      .thumb img {
+        object-fit: contain;
+      }
+
+      .pub-title {
+        margin: 0 0 1px;
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 650;
+        line-height: 1.4;
+      }
+
+      .pub-title a {
+        color: var(--ink);
+      }
+
+      .pub-title a:hover {
+        color: var(--link);
+      }
+
+      .pub p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .pub .me {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .pub-venue em {
+        color: var(--text);
+      }
+
+      .pub-venue,
+      .pub-note {
+        color: var(--muted);
+      }
+
+      .pub-tldr {
+        margin-top: 2px !important;
+        color: var(--text);
+      }
+
+      .pub-links {
+        margin-top: 3px !important;
+      }
+
+      .pub-links a,
+      .pub-links button {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--link);
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .pub-links a:hover,
+      .pub-links button:hover {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .bib {
+        position: relative;
+        margin-top: 8px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--soft);
+      }
+
+      .bib pre {
+        margin: 0;
+        padding: 10px 12px;
+        overflow-x: auto;
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .bib-copy {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        padding: 2px 8px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #fff;
+        color: var(--muted);
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .bib-copy:hover {
+        color: var(--link);
+      }
+
+      .pub-footnote .key {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 4px;
+        border-radius: 2px;
+        background: #fef3c7;
+        vertical-align: -1px;
+      }
+
+      .pub-footnote {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* Footer */
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px 20px;
+        margin-top: 36px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        color: var(--faint);
+        font-size: 13px;
+      }
+
+      /* Figure preview */
+      .lightbox {
+        width: min(1100px, 94vw);
+        max-width: none;
+        max-height: 92vh;
+        padding: 16px;
+        border: 0;
+        border-radius: 6px;
+        background: #fff;
+        cursor: zoom-out;
+      }
+
+      .lightbox::backdrop {
+        background: rgba(20, 24, 31, 0.7);
+      }
+
+      .lightbox img {
+        width: 100%;
+        height: auto;
+        max-height: 84vh;
+        object-fit: contain;
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          padding: 24px 18px 24px;
+        }
+
+        /* The photo sits beside the name and position only. Email, links, and bio run below at full
+           width, so that the row of links is not squeezed into the narrow column beside the photo.
+           The second row takes the rest of the photo's height. */
+        .intro {
+          grid-template-columns: 104px minmax(0, 1fr);
+          grid-template-rows: auto 1fr;
+          column-gap: 18px;
+          row-gap: 0;
+        }
+
+        .intro-text {
+          display: contents;
+        }
+
+        .photo img {
+          width: 104px;
+          height: 104px;
+        }
+
+        .lang-switch {
+          top: 4px;
+          right: 18px;
+        }
+
+        .intro h1 {
+          grid-column: 2;
+          grid-row: 1;
+          margin-top: 0;
+          font-size: 24px;
+        }
+
+        .photo {
+          grid-column: 1;
+          grid-row: 1 / span 2;
+        }
+
+        .intro .meta-line {
+          grid-column: 2;
+          grid-row: 2;
+        }
+
+        .intro .contact {
+          grid-column: 1 / -1;
+          grid-row: 3;
+          margin-top: 12px;
+        }
+
+        .links {
+          grid-column: 1 / -1;
+          grid-row: 4;
+          margin-top: 2px;
+        }
+
+        .bio {
+          grid-column: 1 / -1;
+          grid-row: 5;
+          margin-top: 14px;
+        }
+
+        /* Only the venue label stays in the side column; "Internetware’24" is 114px wide. */
+        .pub {
+          grid-template-columns: 116px minmax(0, 1fr);
+          gap: 14px;
+        }
+
+        .thumb {
+          display: none;
+        }
+
+        /* Year ranges such as "2021 – 2025" are 85px wide at 14px. */
+        .rows > li {
+          grid-template-columns: 88px minmax(0, 1fr);
+          gap: 10px;
+        }
+
+        .more {
+          margin-left: 98px;
+        }
+
+        /* Chinese dates such as "2026 年 12 月" are about 92px wide at 14px. */
+        html:lang(zh) .rows > li {
+          grid-template-columns: 100px minmax(0, 1fr);
+        }
+
+        html:lang(zh) .more {
+          margin-left: 110px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .rows > li {
+          display: block;
+          padding: 4px 0;
+        }
+
+        .rows .when {
+          display: block;
+          font-size: 13px;
+          line-height: 1.4;
+        }
+
+        .more,
+        html:lang(zh) .more {
+          margin-left: 0;
+        }
+      }
+
+      @media (max-width: 440px) {
+        .pub {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 4px;
+        }
+
+        .pub-side {
+          flex-direction: row;
+        }
+      }
+
+      @media print {
+        .more {
+          display: none !important;
+        }
+
+        .js .rows.collapsible > li.older {
+          display: grid;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <a
+        class="lang-switch"
+        href="{{ home.pages[other].url | relative_url }}"
+        hreflang="{{ home.pages[other].lang }}"
+        lang="{{ home.pages[other].lang }}"
+        title="{{ t.switch_title }}"
+      >
+        {{- t.switch_label -}}
+      </a>
+
+      <header class="intro" id="top">
+        {% assign avatar_path = home.photo | prepend: '/assets/img/' %}
+        {% assign avatar_base = avatar_path | remove: '.png' | remove: '.jpg' | remove: '.jpeg' %}
+        <div class="photo">
+          <picture>
+            {% if site.imagemagick.enabled %}
+              <source type="image/webp" srcset="{{ avatar_base | relative_url }}-480.webp 480w" sizes="168px">
+            {% endif %}
+            <img src="{{ avatar_path | relative_url }}" alt="Tong Xin (辛统)" width="168" height="196">
+          </picture>
+        </div>
+
+        <div class="intro-text">
+          {% if L == 'zh' %}
+            <h1>辛统<span lang="en">Tong Xin</span></h1>
+          {% else %}
+            <h1>Tong XIN<span lang="zh-CN">辛统</span></h1>
+          {% endif %}
+          <p class="meta-line">
+            {% if L == 'zh' %}
+              {%- assign orgs = home.organizations | reverse -%}
+              {%- for org in orgs -%}
+                <a href="{{ org.url }}">{{ org.zh }}</a>
+              {%- endfor -%}
+              {{- t.position }}
+            {% else %}
+              {{ t.position -}}
+              {%- for org in home.organizations -%}
+                , <a href="{{ org.url }}">{{ org.en }}</a>
+              {%- endfor %}
+            {% endif %}
+          </p>
+          <p class="meta-line contact">
+            {{ t.email -}}
+            <span data-email>{{ home.contact }}</span>
+          </p>
+          <p class="links">
+            {% capture link_items %}
+              {% if site.data.socials.scholar_userid %}<a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>|{% endif %}
+              {% if site.data.socials.semanticscholar_id %}<a href="https://www.semanticscholar.org/author/Tong-Xin/{{ site.data.socials.semanticscholar_id }}">Semantic Scholar</a>|{% endif %}
+              {% if site.data.socials.orcid_id %}<a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a>|{% endif %}
+              {% if site.data.socials.github_username %}<a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>|{% endif %}
+              <a href="{{ t.cv_url | relative_url }}">{{ t.cv }}</a><span class="cv-other">{{ t.cv_other_open }}<a href="{{ home.ui[other].cv_url | relative_url }}" hreflang="{{ home.pages[other].lang }}" lang="{{ home.pages[other].lang }}">{{ t.cv_other }}</a>{{ t.cv_other_close }}</span>|
+              {% if site.data.socials.x and site.data.socials.x.url %}<a href="{{ site.data.socials.x.url }}">X</a>|{% endif %}
+              {% if site.data.socials.zhihu and site.data.socials.zhihu.url %}<a href="{{ site.data.socials.zhihu.url }}">知乎</a>|{% endif %}
+              {% if site.data.socials.xiaohongshu and site.data.socials.xiaohongshu.url %}<a href="{{ site.data.socials.xiaohongshu.url }}">小红书</a>|{% endif %}
+            {% endcapture %}
+            {% assign link_list = link_items | strip | split: '|' %}
+            {% for link in link_list %}
+              {% assign link_html = link | strip %}
+              {% if link_html != '' %}
+                <span class="link-item">
+                  {{- link_html -}}
+                  {%- unless forloop.last -%}
+                    <span class="sep">/</span>
+                  {%- endunless -%}
+                </span>
+              {% endif %}
+            {% endfor %}
+          </p>
+        </div>
+
+        <div class="bio">{{ content }}</div>
+      </header>
+
+      {% if page.announcements and page.announcements.enabled and site.news != blank %}
+        {% assign news = site.news | reverse %}
+        {% assign news_size = news | size %}
+        {% assign news_visible = page.announcements.limit | default: news_size %}
+        <section id="news">
+          <h2>{{ t.news }}</h2>
+          <ul class="rows collapsible" id="news-list">
+            {% for item in news %}
+              <li
+                {% if forloop.index > news_visible %}
+                  class="older"
+                {% endif %}
+              >
+                <time class="when" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: t.date_format }}</time>
+                <span>
+                  {% if L == 'zh' and item.zh %}
+                    {{ item.zh }}
+                  {% elsif item.inline %}
+                    {{ item.content | remove: '<p>' | remove: '</p>' | strip | emojify }}
+                  {% else %}
+                    <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                  {% endif %}
+                </span>
+              </li>
+            {% endfor %}
+          </ul>
+          {% if news_size > news_visible %}
+            {% assign older_count = news_size | minus: news_visible | append: '' %}
+            {% assign older_label = t.show_older | replace: '%n', older_count %}
+            <button
+              class="more"
+              type="button"
+              data-more
+              aria-controls="news-list"
+              aria-expanded="false"
+              data-label="{{ older_label }}"
+              data-fewer="{{ t.show_fewer }}"
+            >
+              {{ older_label }}
+            </button>
+          {% endif %}
+        </section>
+      {% endif %}
+
+      {% if page.selected_papers %}
+        <section id="publications" class="pubs">
+          <h2>
+            {{ t.publications }}
+            {% if site.data.socials.scholar_userid %}
+              <small><a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a></small>
+            {% endif %}
+          </h2>
+          {% comment %}
+            One list, newest year first; within a year, papers keep their order in papers.bib.
+            jekyll-scholar writes each year as <h2 class="bibliography">; it becomes an h3.group heading.
+          {% endcomment %}
+          {% capture pub_list %}{% bibliography --group_by year --group_order descending --query @*[selected=true] --template pub_card %}{% endcapture %}
+          {{ pub_list | replace: '<h2 class="bibliography">', '<h3 class="group">' | replace: '</h2>', '</h3>' }}
+          <p class="pub-footnote">
+            * {{ t.equal }}
+            <span class="key"></span>{{ t.lead }}
+          </p>
+        </section>
+      {% endif %}
+
+      {% if home.talks %}
+        <section id="talks">
+          <h2>{{ t.talks }}</h2>
+          <ul class="rows">
+            {% for talk in home.talks %}
+              <li>
+                <time class="when" datetime="{{ talk.datetime }}">{{ talk.datetime | date: t.date_format }}</time>
+                <span>
+                  <strong lang="{{ talk.title_lang }}">{{ talk.title }}</strong>
+                  <span class="sub">
+                    {{ talk[L] }}
+                    {% if talk.url %}
+                      · <a href="{{ talk.url }}">{{ talk.link_label[L] | default: t.talk_page }}</a>
+                    {% endif %}
+                  </span>
+                </span>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% assign row_sections = 'education,experience,awards,open_source,service' | split: ',' %}
+      {% for key in row_sections %}
+        {% assign rows = home[key] %}
+        {% if rows and rows.size > 0 %}
+          <section id="{{ key | replace: '_', '-' }}">
+            <h2>{{ t[key] }}</h2>
+            <ul class="rows">
+              {% for item in rows %}
+                {% assign when = item.period | default: item.date | default: '' | replace: 'now', t.now %}
+                <li>
+                  <span class="when">{{ when }}</span>
+                  <span>
+                    {%- if item.name -%}
+                      <strong
+                        ><a href="{{ item.url }}">{{ item.name }}</a></strong
+                      >
+                      {%- if L == 'zh' %}：{% else %}. {% endif %}
+                    {%- endif -%}
+                    {{ item[L] }}
+                  </span>
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endif %}
+      {% endfor %}
+
+      <footer>
+        <span>
+          &copy; {{ site.time | date: '%Y' }}
+          {% if L == 'zh' %}辛统{% else %}Tong Xin{% endif %} · {{ t.last_updated }}
+          {% if L == 'zh' %}{{ site.time | date: '%Y 年 %-m 月 %-d 日' }}{% else %}{{ site.time | date: '%b %-d, %Y' }}{% endif %}
+        </span>
+        {% if site.enable_visitor_counter %}
+          <span id="site-visit-counter" hidden>
+            {{- t.visits -}}
+            <span id="busuanzi_site_pv"></span
+          ></span>
+        {% endif %}
+      </footer>
+    </div>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Figure preview">
+      <img alt="">
+    </dialog>
+
+    <script>
+      (function () {
+        // The address stays written as "name (AT) host (dot) ..." on the page; with JavaScript the
+        // text also becomes a mailto link, so visitors do not have to retype it.
+        document.querySelectorAll('[data-email]').forEach(function (span) {
+          var text = span.textContent.trim();
+          var link = document.createElement('a');
+          link.href = 'mailto:' + text.replace(/\s*\(AT\)\s*/i, '@').replace(/\s*\(dot\)\s*/gi, '.');
+          link.textContent = text;
+          span.replaceWith(link);
+        });
+
+        document.querySelectorAll('[data-bib-toggle]').forEach(function (button) {
+          var panel = document.getElementById(button.getAttribute('aria-controls'));
+          if (!panel) return;
+          button.addEventListener('click', function () {
+            var willOpen = panel.hidden;
+            panel.hidden = !willOpen;
+            button.setAttribute('aria-expanded', String(willOpen));
+          });
+        });
+
+        document.querySelectorAll('[data-copy]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var code = document.getElementById(button.getAttribute('data-copy'));
+            if (!code || !navigator.clipboard) return;
+            var label = button.textContent;
+            navigator.clipboard.writeText(code.textContent.trim()).then(function () {
+              button.textContent = button.getAttribute('data-copied') || 'Copied';
+              setTimeout(function () {
+                button.textContent = label;
+              }, 1500);
+            });
+          });
+        });
+
+        document.querySelectorAll('[data-more]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var list = document.getElementById(button.getAttribute('aria-controls'));
+            if (!list) return;
+            var open = list.classList.toggle('show-all');
+            button.setAttribute('aria-expanded', String(open));
+            button.textContent = open ? button.getAttribute('data-fewer') : button.getAttribute('data-label');
+          });
+        });
+
+        var lightbox = document.getElementById('lightbox');
+        if (lightbox && typeof lightbox.showModal === 'function') {
+          var lightboxImage = lightbox.querySelector('img');
+          document.querySelectorAll('[data-zoom]').forEach(function (button) {
+            button.addEventListener('click', function () {
+              lightboxImage.src = button.getAttribute('data-zoom');
+              lightboxImage.alt = button.getAttribute('data-alt') || '';
+              lightbox.showModal();
+            });
+          });
+          lightbox.addEventListener('click', function () {
+            lightbox.close();
+          });
+        }
+      })();
+    </script>
+
+    {% if site.enable_cookie_consent %}
+      <script
+        defer
+        src="{{ site.third_party_libraries.vanilla-cookieconsent.url.js }}"
+        integrity="{{ site.third_party_libraries.vanilla-cookieconsent.integrity.js }}"
+        crossorigin="anonymous"
+      ></script>
+      <script defer src="{{ '/assets/js/cookie-consent-setup.js' | relative_url }}"></script>
+    {% endif %}
+
+    {% if site.enable_google_analytics %}
+      <script
+        {% if site.enable_cookie_consent %}
+          type="text/plain" data-category="analytics"
+        {% endif %}
+        async
+        src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"
+      ></script>
+      <script
+        {% if site.enable_cookie_consent %}
+          type="text/plain" data-category="analytics"
+        {% endif %}
+        defer
+        src="{{ '/assets/js/google-analytics-setup.js' | relative_url }}"
+      ></script>
+    {% endif %}
+
+    {% if site.enable_visitor_counter %}
+      <script defer src="{{ '/assets/js/visitor-counter.js' | relative_url }}"></script>
+    {% endif %}
+
+    {% include cloudflare_analytics.liquid %}
+  </body>
+</html>

@@ -1,0 +1,106 @@
+cv:
+  name: Tong Xin (辛统)
+  label: PhD Student
+  email: xin_tong@sjtu.edu.cn
+  location: Shanghai, China
+  image: prof_pic.png
+  summary: PhD student at SJTU IPADS Lab, focused on systems for AI workloads and systems where AI is the author.
+
+  social_networks:
+    - network: X
+      username: tongxin_sjtu
+      url: https://x.com/tongxin_sjtu
+    - network: GitHub
+      username: xtst
+      url: https://github.com/xtst
+    - network: Zhihu
+      username: santo-39-44
+      url: https://www.zhihu.com/people/santo-39-44
+    - network: Xiaohongshu
+      username: xtst
+      url: https://xhslink.com/m/ANKzjmTyeHb
+    - network: Google Scholar
+      username: Tong Xin
+      url: https://scholar.google.com/citations?user=ujdcf9oAAAAJ
+
+  address:
+    city: Shanghai
+    countryCode: CN
+
+  sections:
+    Education:
+      - institution: Shanghai Jiao Tong University (上海交通大学)
+        location: Shanghai, China
+        url: https://www.sjtu.edu.cn/
+        area: Computer Science, Institute of Parallel and Distributed Systems (并行与分布式系统研究所, IPADS)
+        studyType: PhD
+        start_date: 2025
+        end_date: Present
+        highlights:
+          - "Advisors: Prof. Haibo Chen (陈海波) and Associate Prof. Mingkai Dong (董明凯)"
+          - "Research directions: rethinking systems software in the age of AI; systems and algorithms for AI training and inference"
+      - institution: Shanghai Jiao Tong University (上海交通大学)
+        location: Shanghai, China
+        area: Information Engineering
+        studyType: Bachelor
+        start_date: 2021
+        end_date: 2025
+        highlights:
+          - "Shanghai Outstanding Graduate (Top 3%)"
+          - "7x University-level scholarships and honors"
+
+    Experience:
+      - company: Tencent Hunyuan Foundation Models (腾讯混元基础模型)
+        position: Research Intern
+        start_date: "2026-07"
+        end_date: Present
+        summary: Research on LLM reinforcement learning.
+      - company: Institute of Parallel and Distributed Systems (并行与分布式系统研究所, IPADS), Shanghai Jiao Tong University (上海交通大学, SJTU)
+        position: Research Intern / PhD Student
+        location: Shanghai, China
+        start_date: 2023
+        end_date: Present
+        summary: Researching AI infrastructure and edge AI systems, as well as dependable machine-authored code and knowledge.
+        highlights:
+          - "Inference in the Shadows: Taming Memory Bandwidth Contention in Mobile LLM Inference with Sereno (OSDI'26, first author)"
+          - "StarfishOS: Revisiting Single System Image on CXL with State-partitioned Microkernel (SOSP'26)"
+          - "SwitchFS: Asynchronous Metadata Updates for Distributed Filesystems with In-Network Coordination (EuroSys'26)"
+          - "Parer: Boosting EROFS image creation with parallelism (Internetware'24)"
+          - "PowerServe: High-performance mobile LLM inference framework (Core Contributor)"
+
+    Awards:
+      - title: Shanghai Outstanding Graduate
+        date: 2025
+        summary: Top 3% of graduates.
+      - title: University-level scholarships and honors
+        summary: Won 7 times during undergraduate study.
+      - title: CCSP Silver Medal
+        date: 2024
+        awarder: CCF
+        summary: Selected from top CSP scorers to compete in CCSP (CCF Collegiate Computer Systems and Program Design Competition), and won the Silver Medal.
+      - title: CCF CSP Certification
+        summary: Top 1.2% nationwide.
+      - title: National Olympiad in Informatics in Provinces (NOIP) First Prize
+        date: 2017-2020
+        awarder: CCF
+        summary: Won 4 times consecutively.
+
+    Projects:
+      - name: PowerServe
+        summary: A high-performance LLM inference framework for mobile devices.
+        highlights:
+          - Core contributor to the inference engine and speculative decoding module.
+          - Optimized for mobile NPUs (Snapdragon) and Android/HarmonyOS platforms.
+        url: https://github.com/powerserve-project/PowerServe
+
+    Skills:
+      - name: Systems
+        keywords: "Operating Systems, Distributed Systems, File Systems, MLsys"
+      - name: Programming
+        keywords: "C/C++, Python, Rust, Linux Kernel"
+
+    Languages:
+      - name: Chinese
+        summary: "Native"
+      - name: English
+        summary: "Fluent"

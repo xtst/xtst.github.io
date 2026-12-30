@@ -1,0 +1,170 @@
+# Content of the homepage, shared by the English page (/) and the Chinese page (/zh/).
+# Every entry has an `en` and a `zh` part; the layout picks the one of the page's language.
+# The bio is in the body of _pages/about.md and _pages/about-zh.md; news items are in _news/.
+
+pages:
+  en:
+    url: /
+    lang: en
+    title: "Tong Xin (辛统) · PhD Student, IPADS, Shanghai Jiao Tong University"
+    description: >-
+      Tong Xin (辛统), PhD student at the Institute of Parallel and Distributed Systems (IPADS),
+      Shanghai Jiao Tong University, advised by Haibo Chen and Mingkai Dong. Research on operating systems
+      and ML systems, including Sereno (OSDI '26), RESIST, Unimatch, StarfishOS (SOSP '26), and SwitchFS (EuroSys '26).
+    keywords: >-
+      Tong Xin, Xin Tong, 辛统, Shanghai Jiao Tong University, SJTU, IPADS, operating systems, ML systems,
+      LLM inference, LLM reinforcement learning, crash consistency, file systems, Sereno, RESIST, Unimatch,
+      StarfishOS, SwitchFS, OSDI, SOSP, EuroSys
+    og_locale: en_US
+  zh:
+    url: /zh/
+    lang: zh-CN
+    title: "辛统 (Tong Xin) · 上海交通大学 IPADS 博士生"
+    description: >-
+      辛统（Tong Xin），上海交通大学并行与分布式系统研究所（IPADS）博士生，导师为陈海波教授和董明凯副教授，研究操作系统与机器学习系统，代表工作包括 Sereno（OSDI '26）、RESIST、Unimatch、StarfishOS（SOSP '26）、SwitchFS（EuroSys '26）。
+    keywords: >-
+      辛统, Tong Xin, 上海交通大学, 上海交大, 交大, IPADS, 并行与分布式系统研究所, 陈海波, 董明凯, 操作系统, 机器学习系统,
+      大模型推理, 端侧大模型, 大模型强化学习, 训推一致性, 崩溃一致性, 文件系统, Sereno, RESIST, Unimatch, OSDI, SOSP, EuroSys
+    og_locale: zh_CN
+
+ui:
+  en:
+    switch_label: 中文
+    switch_title: 中文版
+    position: PhD Student
+    email: "Email: "
+    cv: CV
+    cv_url: /assets/pdf/Tong_Xin_CV.pdf
+    # The other language's CV, shown after this page's CV link: "CV (中文)".
+    cv_other: 中文
+    cv_other_open: " ("
+    cv_other_close: ")"
+    news: News
+    publications: Publications
+    talks: Talks
+    education: Education
+    experience: Experience
+    awards: Honors and Awards
+    open_source: Open Source
+    service: Service and Activities
+    show_older: "Show %n older items"
+    show_fewer: Show fewer
+    equal: Equal contribution.
+    lead: First or co-first author.
+    now: now
+    last_updated: Last updated
+    visits: "Total visits: "
+    copy: Copy
+    copied: Copied
+    talk_page: Paper page
+    date_format: "%b %Y"
+  zh:
+    switch_label: English
+    switch_title: English version
+    position: 博士研究生
+    email: 邮箱：
+    cv: 简历
+    cv_url: /assets/pdf/Tong_Xin_CV_zh.pdf
+    cv_other: 英文
+    cv_other_open: "（"
+    cv_other_close: "）"
+    news: 动态
+    publications: 论文
+    talks: 报告
+    education: 教育经历
+    experience: 实习与科研经历
+    awards: 荣誉奖项
+    open_source: 开源贡献
+    service: 服务与活动
+    show_older: "展开更早的 %n 条"
+    show_fewer: 收起
+    equal: 共同第一作者。
+    lead: 第一作者或共同第一作者。
+    now: 至今
+    last_updated: 最后更新
+    visits: 总访问量：
+    copy: 复制
+    copied: 已复制
+    talk_page: 论文页面
+    date_format: "%Y 年 %-m 月"
+
+organizations:
+  - en: IPADS
+    zh: 并行与分布式系统研究所（IPADS）
+    url: https://ipads.se.sjtu.edu.cn/
+  - en: Shanghai Jiao Tong University
+    zh: 上海交通大学
+    url: https://www.sjtu.edu.cn/
+
+contact: xin_tong (AT) sjtu (dot) edu (dot) cn
+photo: prof_pic.png
+
+education:
+  - period: 2025 – now
+    en: "<strong>PhD student</strong>, Shanghai Jiao Tong University. Direct PhD program at IPADS."
+    zh: "<strong>博士研究生（直博）</strong>，上海交通大学并行与分布式系统研究所（IPADS）。"
+  - period: 2021 – 2025
+    en: "<strong>B.Eng. in Information Engineering</strong>, Shanghai Jiao Tong University."
+    zh: "<strong>工学学士，信息工程</strong>，上海交通大学。"
+
+experience:
+  - period: 2026 – now
+    en: "<strong>Research Intern</strong>, Tencent Hunyuan Foundation Models (腾讯混元基础模型), Qingyun Program (青云计划). Research on LLM reinforcement learning."
+    zh: "<strong>研究实习生</strong>，腾讯混元基础模型，青云计划。研究大模型强化学习。"
+  - period: 2023 – 2025
+    en: "<strong>Undergraduate Research Intern</strong>, IPADS, Shanghai Jiao Tong University. Advised by Mingkai Dong."
+    zh: "<strong>本科科研实习</strong>，上海交通大学 IPADS，导师董明凯。"
+
+awards:
+  - date: "2025"
+    en: "<strong>Shanghai Outstanding Graduate</strong>. Top 3% of graduates."
+    zh: "<strong>上海市优秀毕业生</strong>（前 3%）。"
+  - date: ""
+    en: "<strong>University-level scholarships and honors</strong>, Shanghai Jiao Tong University. Won 7 times during undergraduate study."
+    zh: "<strong>上海交通大学校级奖学金及荣誉称号</strong>，本科期间共 7 次。"
+  - date: "2024"
+    en: "<strong>CCSP Silver Medal</strong>, CCF. National final of the CCF Collegiate Computer Systems and Program Design Competition, entered through top CSP scores."
+    zh: "<strong>CCF 大学生计算机系统与程序设计竞赛（CCSP）全国总决赛银奖</strong>，由 CSP 认证高分选拔参赛。"
+  - date: ""
+    en: "<strong>CCF CSP Certification</strong>. Top 1.2% nationwide."
+    zh: "<strong>CCF CSP 认证</strong>，全国前 1.2%。"
+  - date: 2017 – 2020
+    en: "<strong>NOIP First Prize</strong> ×4, National Olympiad in Informatics in Provinces."
+    zh: "<strong>全国青少年信息学奥林匹克联赛（NOIP）一等奖</strong> ×4。"
+
+open_source:
+  - period: 2024 – now
+    name: PowerServe
+    url: https://github.com/powerserve-project/PowerServe
+    en: "A high-performance LLM inference framework for mobile devices. Core contributor to the inference engine and speculative decoding module."
+    zh: "高性能手机端 LLM 推理框架。核心贡献者，负责推理执行引擎与推测解码模块。"
+  - period: "2024"
+    name: erofs-utils
+    url: https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/commit/?id=830b27bc233421b91ea66b55a3fcc69a99870af8
+    en: "The parallel image creation from Parer was merged into the upstream mainline in April 2024."
+    zh: "Parer 中的并行镜像构建于 2024 年 4 月合入上游主线。"
+
+service:
+  - period: 2026 – now
+    en: "Chairman, CCF SJTU Student Chapter."
+    zh: "CCF 上海交通大学学生分会主席。"
+  - period: ""
+    en: "I enjoy badminton and compete as a member of the SJTU Badminton Team. I also captain the Badminton Team of SEIEE at SJTU."
+    zh: "热爱羽毛球，是上海交通大学羽毛球队队员，并担任电院羽毛球队队长。"
+
+talks:
+  - datetime: "2026-07-30"
+    title: "端侧 LLM 推理中的内存带宽争用治理：Sereno 系统的设计与实践"
+    title_lang: zh-CN
+    url: https://www.usenix.org/conference/osdi26/presentation/xin
+    en: "Research Talk, Huawei 2012 Laboratories · Kernel & OS Lab"
+    zh: "研究报告，华为 2012 实验室 Kernel & OS Lab"
+  - datetime: "2026-07-14"
+    title: "Inference in the Shadows: Taming Memory Bandwidth Contention in Mobile LLM Inference with Sereno"
+    title_lang: en
+    url: https://www.usenix.org/conference/osdi26/presentation/xin
+    link_label:
+      en: Presentation page
+      zh: 报告页面
+    en: "Conference Oral, OSDI '26 · Seattle, WA"
+    zh: "会议口头报告，OSDI '26 · 美国西雅图"

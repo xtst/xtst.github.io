@@ -1,0 +1,114 @@
+---
+---
+
+@string{aps = {American Physical Society,}}
+
+
+@article{xin2026resist,
+  abbr={arXiv},
+  bibtex_show={true},
+  title={{RESIST}: Compiler-Assisted Crash-Consistency Enforcement for Self-Improving Storage Systems},
+  author={Xin, Tong and Dong, Mingkai and Feng, Guwei and Chen, Haibo},
+  journal={arXiv preprint arXiv:2612.43961},
+  year={2026},
+  month={December},
+  paper={https://arxiv.org/abs/2612.43961},
+  pdf={https://arxiv.org/pdf/2612.43961},
+  preview={resist-architecture.png},
+  tldr={Keeps storage systems crash-consistent while coding agents keep extending them, using compiler type checking and lightweight run-time checks.},
+  tldr_zh={在编码智能体不断扩展存储系统时，用编译期类型检查和轻量运行时检查保证每一轮都满足崩溃一致性。},
+  selected={true}
+}
+
+@article{zhu2026unimatch,
+  abbr={arXiv},
+  bibtex_show={true},
+  title={Different Parallelism, Same Bits: Bitwise-Consistent {LLM} Reinforcement Learning with {Unimatch}},
+  author={Zhu*, Honglin and Xin*, Tong and Yan, Jingsheng and Mao, Yingming and Cao, Jiaping and Lin, Yongguang and Dong, Mingkai and Zhu, Wenxi and Chen, Haibo},
+  journal={arXiv preprint arXiv:2611.37869},
+  year={2026},
+  month={November},
+  note={Honglin Zhu and Tong Xin contributed equally.},
+  nickname={Unimatch},
+  preview={unimatch-overview.png},
+  paper={https://arxiv.org/abs/2611.37869},
+  pdf={https://arxiv.org/pdf/2611.37869},
+  tldr={Rollout and training return bitwise-identical results across TP, CP, and EP degrees and the features built on them, such as split-KV, EPLB, and sequence packing, at 0.98–1.04× the original step time.},
+  tldr_zh={rollout 与训练在不同的 TP、CP、EP 并行度及其上的各种特性（如 split-KV、EPLB、序列打包）下结果逐比特一致，步时间为原始引擎的 0.98–1.04 倍。},
+  selected={true}
+}
+
+@inproceedings{xin2026sereno,
+  abbr={OSDI'26},
+  bibtex_show={true},
+  title={Inference in the Shadows: Taming Memory Bandwidth Contention in Mobile {LLM} Inference with Sereno},
+  author={Xin, Tong and Shi, Xinrui and Dong, Mingkai and Mi, Zeyu},
+  booktitle={20th USENIX Symposium on Operating Systems Design and Implementation (OSDI '26)},
+  year={2026},
+  month={July},
+  pages={2299--2318},
+  address={Seattle, WA},
+  publisher={USENIX Association},
+  paper={https://www.usenix.org/conference/osdi26/presentation/xin},
+  pdf={https://www.usenix.org/system/files/osdi26-xin.pdf},
+  preview={sereno-overview.png},
+  tldr={Lets on-device LLM inference yield memory bandwidth to foreground apps through preemptible speculative decoding, cutting foreground jank by up to 92.6\%.},
+  tldr_zh={用可抢占的推测解码让端侧大模型推理在带宽争用时让位于前台应用，前台卡顿率最多降低 92.6\%。},
+  selected={true}
+}
+
+@inproceedings{wu2026starfishos,
+  abbr={SOSP'26},
+  bibtex_show={true},
+  doi={10.1145/3830418.3843894},
+  paper={https://dl.acm.org/doi/10.1145/3830418.3843894},
+  pdf={https://dl.acm.org/doi/pdf/10.1145/3830418.3843894},
+  code={https://github.com/starfishos-org/starfishos},
+  title={{StarfishOS}: Revisiting Single System Image on {CXL} with State-partitioned Microkernel},
+  author={Wu, Fangnuo and Yan, Jingshen and Dong, Mingkai and Cai, Wenjun and Xu, Jingwei and Xin, Tong and Chen, Haibo},
+  booktitle={Proceedings of the 32nd ACM Symposium on Operating Systems Principles (SOSP '26)},
+  year={2026},
+  preview={starfish-os-architecture.webp},
+  tldr={A single system image OS on CXL shared memory, whose state-partitioned microkernel keeps CXL-resident state minimal and recoverable.},
+  tldr_zh={基于 CXL 共享内存的单一系统映像操作系统，用状态划分的微内核让 CXL 上的状态尽量少且可恢复。},
+  selected={true}
+}
+
+@inproceedings{xu2026switchfs,
+  abbr={EuroSys'26},
+  bibtex_show={true},
+  title={SwitchFS: Asynchronous Metadata Updates for Distributed Filesystems with In-Network Coordination},
+  author={Xu, Jingwei and Dong, Mingkai and Tian, Qiulin and Tian, Ziyi and Xin, Tong and Chen, Haibo},
+  booktitle={Proceedings of the 21st European Conference on Computer Systems (EuroSys '26)},
+  year={2026},
+  month={April},
+  address={Edinburgh, Scotland, UK},
+  doi={10.1145/3767295.3769349},
+  paper={https://dl.acm.org/doi/10.1145/3767295.3769349},
+  pdf={https://dl.acm.org/doi/pdf/10.1145/3767295.3769349},
+  preview={switchfs-design-workflow.webp},
+  tldr={Asynchronous metadata updates for distributed file systems, with a programmable switch tracking directory state to keep POSIX semantics.},
+  tldr_zh={为分布式文件系统引入异步元数据更新，借助可编程交换机跟踪目录状态以保持 POSIX 语义。},
+  selected={true}
+}
+
+@inproceedings{zhao2024parer,
+  abbr={Internetware'24},
+  bibtex_show={true},
+  title={Parer: Boosting EROFS Image Creation With Parallelism and Reproducibility},
+  author={Zhao, Yifan and Xin, Tong and Dong, Mingkai},
+  booktitle={Proceedings of the 15th Asia-Pacific Symposium on Internetware},
+  pages={347--356},
+  year={2024},
+  month={July},
+  organization={ACM},
+  doi={10.1145/3671016.3671395},
+  nickname={Parer},
+  code={https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/commit/?id=830b27bc233421b91ea66b55a3fcc69a99870af8},
+  paper={https://dl.acm.org/doi/10.1145/3671016.3671395},
+  url={https://conf.researchr.org/details/internetware-2024/internetware-2024-research/25/Parer-Boosting-EROFS-Image-Creation-With-Parallelism-and-Reproducibility},
+  tldr={Parallel and reproducible image creation for EROFS, the read-only file system used on Android, merged into upstream erofs-utils.},
+  tldr_zh={为 Android 使用的只读文件系统 EROFS 实现并行且可复现的镜像构建，已合入 erofs-utils 上游。},
+  selected={true},
+  address={Macau, China}
+}

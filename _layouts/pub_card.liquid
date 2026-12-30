@@ -1,0 +1,180 @@
+---
+---
+{%- comment -%}
+  One publication on the homepage. jekyll-scholar renders this template for each entry of
+  {% bibliography --template pub_card %}; `entry` holds the BibTeX fields. A "*" after an author's
+  last name in the BibTeX marks equal contribution.
+{%- endcomment -%}
+{%- comment -%} The latex filter turns the apostrophe of "OSDI'26" into a typographic one. {%- endcomment -%}
+{%- assign venue_key = entry.abbr | replace: '’', "'" | split: "'" | first | downcase | strip -%}
+{%- assign title_url = entry.paper | default: entry.pdf | default: entry.url -%}
+{%- comment -%} Papers with the site owner as first or co-first author get a light highlight. {%- endcomment -%}
+{%- assign lead_author = entry.author_array | first -%}
+{%- assign lead_last = lead_author.last | remove: '*' -%}
+{%- assign is_lead = false -%}
+{%- if site.scholar.last_name contains lead_last and site.scholar.first_name contains lead_author.first -%}
+  {%- assign is_lead = true -%}
+{%- endif -%}
+{%- for author in entry.author_array -%}
+  {%- if author.last contains '*' -%}
+    {%- assign marked_last = author.last | remove: '*' -%}
+    {%- if site.scholar.last_name contains marked_last and site.scholar.first_name contains author.first -%}
+      {%- assign is_lead = true -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+<article class="pub{% if is_lead %} lead{% endif %}" id="{{ entry.key }}" data-venue="{{ venue_key }}">
+  <div class="pub-side">
+    <span class="venue">{{ entry.abbr }}</span>
+    {%- if entry.preview -%}
+      {%- assign preview_path = entry.preview | prepend: '/assets/img/publication_preview/' -%}
+      {%- assign preview_ext = entry.preview | split: '.' | last | downcase -%}
+      {%- assign preview_base = preview_path | remove: '.png' | remove: '.jpg' | remove: '.jpeg' | remove: '.webp' -%}
+      <button
+        class="thumb"
+        type="button"
+        data-zoom="{{ preview_path | relative_url }}"
+        data-alt="Figure from {{ entry.title | strip_html | escape }}"
+      >
+        <picture>
+          {%- if site.imagemagick.enabled and preview_ext == 'png' or preview_ext == 'jpg' or preview_ext == 'jpeg' or preview_ext == 'webp' -%}
+            <source type="image/webp" srcset="{{ preview_base | relative_url }}-480.webp 480w" sizes="184px">
+          {%- endif -%}
+          <img src="{{ preview_path | relative_url }}" alt="Figure from {{ entry.title | strip_html | escape }}" loading="lazy" decoding="async">
+        </picture>
+      </button>
+    {%- endif -%}
+  </div>
+
+  <div class="pub-body">
+    <p class="pub-title">
+      {%- if title_url -%}
+        <a href="{{ title_url }}">{{ entry.title }}</a>
+      {%- else -%}
+        {{- entry.title -}}
+      {%- endif -%}
+    </p>
+
+    <p class="pub-authors">
+      {%- assign author_count = entry.author_array | size -%}
+      {%- for author in entry.author_array -%}
+        {%- assign author_sep = '' -%}
+        {%- unless forloop.first -%}
+          {%- if forloop.last -%}
+            {%- if author_count > 2 -%}
+              {%- assign author_sep = ', and ' -%}
+            {%- else -%}
+              {%- assign author_sep = ' and ' -%}
+            {%- endif -%}
+          {%- else -%}
+            {%- assign author_sep = ', ' -%}
+          {%- endif -%}
+        {%- endunless -%}
+        {%- assign author_last = author.last | remove: '*' -%}
+        {%- assign author_mark = '' -%}
+        {%- if author.last contains '*' -%}
+          {%- assign author_mark = '<sup>*</sup>' -%}
+        {%- endif -%}
+        {%- assign author_name = author.first | append: ' ' | append: author_last -%}
+        {{- author_sep -}}
+        {%- if site.scholar.last_name contains author_last and site.scholar.first_name contains author.first -%}
+          <span class="me">{{ author_name }}</span>{{ author_mark }}
+        {%- else -%}
+          {{- author_name -}}
+          {{- author_mark -}}
+        {%- endif -%}
+      {%- endfor -%}
+    </p>
+
+    <p class="pub-venue">
+      {%- if entry.type == 'article' -%}
+        {%- comment -%} The label beside the entry already says arXiv, so "arXiv preprint arXiv:2612.43961" becomes "arXiv:2612.43961". {%- endcomment -%}
+        <em>{{ entry.journal | replace: 'arXiv preprint arXiv:', 'arXiv:' }}</em>, {{ entry.year }}
+      {%- else -%}
+        {%- comment -%} The label beside the entry already names the venue; drop the edition number and the acronym. {%- endcomment -%}
+        {%- assign venue_name = entry.booktitle
+          | remove: 'Proceedings of the '
+          | regex_replace: '^[0-9]+(st|nd|rd|th) ', ''
+          | regex_replace: ' \([^)]*\)$', ''
+        -%}
+        <em>{{ venue_name }}</em>
+        {%- if entry.address -%}, {{ entry.address }}{%- endif -%}
+        , {{ entry.year }}
+      {%- endif -%}
+    </p>
+
+    {%- if page.lang_key == 'zh' and entry.tldr_zh -%}
+      <p class="pub-tldr">{{ entry.tldr_zh }}</p>
+    {%- elsif entry.tldr -%}
+      <p class="pub-tldr">{{ entry.tldr }}</p>
+    {%- endif -%}
+
+    {%- if entry.note -%}
+      {%- unless entry.note contains 'contributed equally' -%}
+        <p class="pub-note">{{ entry.note }}</p>
+      {%- endunless -%}
+    {%- endif -%}
+
+    <p class="pub-links">
+      {%- assign link_count = 0 -%}
+      {%- if entry.paper -%}
+        {%- if entry.paper contains 'arxiv.org' -%}
+          {%- assign paper_label = 'arXiv' -%}
+        {%- else -%}
+          {%- assign paper_label = 'Paper' -%}
+        {%- endif -%}
+        <a href="{{ entry.paper }}">{{ paper_label }}</a>
+        {%- assign link_count = link_count | plus: 1 -%}
+      {%- endif -%}
+      {%- if entry.pdf -%}
+        {%- if link_count > 0 -%}
+          <span class="sep">/</span>
+        {%- endif -%}
+        {%- if entry.pdf contains '://' -%}
+          <a href="{{ entry.pdf }}">PDF</a>
+        {%- else -%}
+          <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">PDF</a>
+        {%- endif -%}
+        {%- assign link_count = link_count | plus: 1 -%}
+      {%- endif -%}
+      {%- if entry.slides -%}
+        {%- if link_count > 0 -%}
+          <span class="sep">/</span>
+        {%- endif -%}
+        <a href="{{ entry.slides }}">Slides</a>
+        {%- assign link_count = link_count | plus: 1 -%}
+      {%- endif -%}
+      {%- if entry.code -%}
+        {%- if link_count > 0 -%}
+          <span class="sep">/</span>
+        {%- endif -%}
+        {%- if entry.code contains 'git.kernel.org' -%}
+          <a href="{{ entry.code }}">Upstream commit</a>
+        {%- else -%}
+          <a href="{{ entry.code }}">Code</a>
+        {%- endif -%}
+        {%- assign link_count = link_count | plus: 1 -%}
+      {%- endif -%}
+      {%- if entry.bibtex_show -%}
+        {%- if link_count > 0 -%}
+          <span class="sep">/</span>
+        {%- endif -%}
+        <button type="button" data-bib-toggle aria-expanded="false" aria-controls="{{ entry.key }}-bib">BibTeX</button>
+      {%- endif -%}
+    </p>
+
+    {%- if entry.bibtex_show -%}
+      <div class="bib" id="{{ entry.key }}-bib" hidden>
+        <pre><code id="{{ entry.key }}-bibtex">{{ entry.bibtex | hideCustomBibtex | strip | escape }}</code></pre>
+        <button
+          class="bib-copy"
+          type="button"
+          data-copy="{{ entry.key }}-bibtex"
+          data-copied="{% if page.lang_key == 'zh' %}已复制{% else %}Copied{% endif %}"
+        >
+          {%- if page.lang_key == 'zh' -%}复制{%- else -%}Copy{%- endif -%}
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+</article>

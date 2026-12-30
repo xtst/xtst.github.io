@@ -1,0 +1,12 @@
+{%- comment -%}
+  Cloudflare Web Analytics, in the form of the snippet Cloudflare gives for the site. It sets no cookies,
+  so the site needs no consent banner. A module script is deferred and does not block the page; if the
+  beacon cannot be reached, only the count is lost.
+{%- endcomment -%}
+{%- if site.cloudflare_analytics_token -%}
+  <script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "{{ site.cloudflare_analytics_token }}"}'
+  ></script>
+{%- endif -%}
