@@ -361,6 +361,25 @@
         white-space: nowrap;
       }
 
+      /* "Photo" after a talk: opens the photo in the lightbox, styled like the links in the rows. */
+      .photo-link {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--link);
+        font-size: inherit;
+        text-decoration: underline;
+        text-decoration-color: rgba(26, 79, 156, 0.35);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        cursor: zoom-in;
+      }
+
+      .photo-link:hover {
+        color: var(--link-hover);
+        text-decoration-color: currentColor;
+      }
+
       /* Sections */
       section {
         margin-top: 26px;
@@ -672,6 +691,17 @@
         object-fit: contain;
       }
 
+      /* Portrait images, such as the talk photo: the box shrinks to the image instead of leaving
+         white bands on both sides. The script sets the class once the image has loaded. */
+      .lightbox.portrait {
+        width: fit-content;
+      }
+
+      .lightbox.portrait img {
+        width: auto;
+        max-width: calc(94vw - 32px);
+      }
+
       @media (max-width: 760px) {
         .page {
           padding: 24px 18px 24px;
@@ -963,6 +993,17 @@
                     {% if talk.url %}
                       · <a href="{{ talk.url }}">{{ talk.link_label[L] | default: t.talk_page }}</a>
                     {% endif %}
+                    {% if talk.photo %}
+                      ·
+                      <button
+                        class="photo-link"
+                        type="button"
+                        data-zoom="{{ talk.photo | relative_url }}"
+                        data-alt="{{ talk.photo_alt[L] | escape }}"
+                      >
+                        {{- t.photo -}}
+                      </button>
+                    {% endif %}
                   </span>
                 </span>
               </li>
@@ -1066,8 +1107,12 @@
         var lightbox = document.getElementById('lightbox');
         if (lightbox && typeof lightbox.showModal === 'function') {
           var lightboxImage = lightbox.querySelector('img');
+          lightboxImage.addEventListener('load', function () {
+            lightbox.classList.toggle('portrait', lightboxImage.naturalHeight > lightboxImage.naturalWidth);
+          });
           document.querySelectorAll('[data-zoom]').forEach(function (button) {
             button.addEventListener('click', function () {
+              lightbox.classList.remove('portrait');
               lightboxImage.src = button.getAttribute('data-zoom');
               lightboxImage.alt = button.getAttribute('data-alt') || '';
               lightbox.showModal();

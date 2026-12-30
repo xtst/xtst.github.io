@@ -57,6 +57,7 @@ ui:
     copy: Copy
     copied: Copied
     talk_page: Paper page
+    photo: Photo
     date_format: "%b %Y"
   zh:
     switch_label: English
@@ -86,6 +87,7 @@ ui:
     copy: 复制
     copied: 已复制
     talk_page: 论文页面
+    photo: 照片
     date_format: "%Y 年 %-m 月"
 
 organizations:
@@ -169,5 +171,10 @@ talks:
     link_label:
       en: Presentation page
       zh: 报告页面
+    # Opens in the figure lightbox. EXIF removed, 1200x1600.
+    photo: /assets/photos/osdi26-talk.jpg
+    photo_alt:
+      en: Tong Xin presenting Sereno at OSDI '26 in Seattle
+      zh: 辛统在西雅图 OSDI '26 上报告 Sereno
     en: "Conference Oral, OSDI '26 · Seattle, WA"
     zh: "会议口头报告，OSDI '26 · 美国西雅图"
