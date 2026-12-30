@@ -25,7 +25,7 @@ My research is on operating systems and ML systems, in two directions.
    traditional systems software in light of these changes. My current research
    explores how systems can preserve correctness as AI agents rewrite their
    implementations.
-   - [RESIST](#xin2026resist) <span class="work-venue">(arXiv)</span>: crash consistency for storage systems that AI agents keep improving
+   - [RESIST](#xin2026resist) <span class="work-venue">(arXiv)</span>: crash-consistent storage systems that AI agents keep improving
 2. **Systems and algorithms for AI training and inference.** I design systems
    and algorithms for efficient AI training and inference. I am particularly
    interested in how systems design decisions affect what models learn.

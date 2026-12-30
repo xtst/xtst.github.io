@@ -181,6 +181,23 @@
         text-decoration-color: currentColor;
       }
 
+      /* System names that link to a paper on this page (bio, news): a light blue label in bold,
+         without the underline. Venues keep the amber label in the news and gray text in the bio. */
+      .bio a[href^='#'],
+      .rows a[href^='#'] {
+        padding: 0 3px;
+        border-radius: 3px;
+        background: #e3ecf9;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .bio a[href^='#']:hover,
+      .rows a[href^='#']:hover {
+        background: #d2e0f5;
+        text-decoration: none;
+      }
+
       strong {
         color: var(--ink);
         font-weight: 600;
