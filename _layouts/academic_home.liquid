@@ -312,22 +312,53 @@
         margin: 0 0 8px;
       }
 
-      /* Research directions: a thin rule on the left, and the title on a line of its own. */
-      .bio ul {
+      /* Research directions: a numbered list with each title on a line of its own. Under each
+         direction, and under the earlier work, one line per system: "name (venue): description". */
+      .bio ol {
         margin: 8px 0 10px;
+        padding-left: 22px;
+      }
+
+      .bio ol > li {
+        margin: 10px 0;
+      }
+
+      .bio ol > li::marker {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .bio ol > li > strong:first-child {
+        display: block;
+        margin-bottom: 1px;
+      }
+
+      .bio ul {
+        margin: 4px 0 8px;
         padding-left: 0;
         list-style: none;
       }
 
-      .bio li {
-        margin: 10px 0;
-        padding: 1px 0 1px 12px;
-        border-left: 3px solid rgba(26, 79, 156, 0.35);
+      .bio p + ul {
+        margin-top: -4px;
       }
 
-      .bio li > strong:first-child {
-        display: block;
-        margin-bottom: 1px;
+      .bio ul > li {
+        position: relative;
+        margin: 3px 0;
+        padding-left: 14px;
+      }
+
+      .bio ul > li::before {
+        content: '–';
+        position: absolute;
+        left: 0;
+        color: var(--muted);
+      }
+
+      .work-venue {
+        color: var(--muted);
+        white-space: nowrap;
       }
 
       /* Sections */

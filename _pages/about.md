@@ -20,20 +20,21 @@ Engineering from SJTU in 2025.
 
 My research is on operating systems and ML systems, in two directions.
 
-- **Rethinking systems software in the age of AI.** AI is changing how software
-  is written, optimized, and maintained. I revisit the assumptions behind
-  traditional systems software in light of these changes. My current research
-  explores how systems can preserve correctness as AI agents rewrite their
-  implementations ([RESIST](#xin2026resist), <strong class="venue-name">arXiv</strong>).
-- **Systems and algorithms for AI training and inference.** I design systems
-  and algorithms for efficient AI training and inference. My research spans
-  resource management for on-device inference ([Sereno](#xin2026sereno), <strong class="venue-name">OSDI ’26</strong>) and
-  parallel execution for reinforcement learning ([Unimatch](#zhu2026unimatch), <strong class="venue-name">arXiv</strong>).
-  I am particularly interested in how systems design decisions affect what
-  models learn.
+1. **Rethinking systems software in the age of AI.** AI is changing how software
+   is written, optimized, and maintained. I revisit the assumptions behind
+   traditional systems software in light of these changes. My current research
+   explores how systems can preserve correctness as AI agents rewrite their
+   implementations.
+   - [RESIST](#xin2026resist) <span class="work-venue">(arXiv)</span>: crash consistency for storage systems that AI agents keep improving
+2. **Systems and algorithms for AI training and inference.** I design systems
+   and algorithms for efficient AI training and inference. I am particularly
+   interested in how systems design decisions affect what models learn.
+   - [Sereno](#xin2026sereno) <span class="work-venue">(OSDI ’26)</span>: on-device LLM inference that yields to foreground apps
+   - [Unimatch](#zhu2026unimatch) <span class="work-venue">(arXiv)</span>: bitwise-identical rollout and training under any parallelism
 
 Previously, I also worked on optimizing traditional systems and adapting them to
-new settings, including parallel and reproducible image creation for EROFS
-([Parer](#zhao2024parer), <strong class="venue-name">Internetware ’24</strong>), asynchronous metadata updates for distributed file
-systems ([SwitchFS](#xu2026switchfs), <strong class="venue-name">EuroSys ’26</strong>), and a single system image OS on CXL
-shared memory ([StarfishOS](#wu2026starfishos), <strong class="venue-name">SOSP ’26</strong>).
+new settings:
+
+- [SwitchFS](#xu2026switchfs) <span class="work-venue">(EuroSys ’26)</span>: asynchronous metadata updates for distributed file systems
+- [StarfishOS](#wu2026starfishos) <span class="work-venue">(SOSP ’26)</span>: a single system image OS on CXL shared memory
+- [Parer](#zhao2024parer) <span class="work-venue">(Internetware ’24)</span>: parallel and reproducible EROFS image creation
