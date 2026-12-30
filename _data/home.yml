@@ -148,9 +148,12 @@ service:
   - period: 2026 – now
     en: "Chairman, CCF SJTU Student Chapter."
     zh: "CCF 上海交通大学学生分会主席。"
+  - period: "2026"
+    en: "<strong>Men's team champion</strong> in badminton at the Shanghai Municipal Games, with the SJTU Badminton Team."
+    zh: "随上海交通大学羽毛球队获<strong>上海市运动会羽毛球男子团体冠军</strong>。"
   - period: ""
-    en: "I enjoy badminton and compete as a member of the SJTU Badminton Team. I also captain the Badminton Team of SEIEE at SJTU."
-    zh: "热爱羽毛球，是上海交通大学羽毛球队队员，并担任电院羽毛球队队长。"
+    en: "I have played badminton since childhood. I trained for five years on the Putuo District team in Shanghai during primary school, and placed fifth in the men's team event at the Shanghai Municipal Games as a junior. I captain the Badminton Team of SEIEE at SJTU; my level is around 5+ to 6− on the Chinese amateur rating scale (中羽)."
+    zh: "自幼练习羽毛球，小学期间在普陀区队接受了五年专业训练，少年时期获上海市运动会男子团体第五名。现任电院羽毛球队队长，业余水平约为中羽 5+ 至 6-。"
 
 talks:
   - datetime: "2026-07-30"
