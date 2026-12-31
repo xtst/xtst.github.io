@@ -1,0 +1,11 @@
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+  window.dataLayer.push(arguments);
+}
+// With the cookie banner on, this script runs only after the visitor accepted analytics cookies,
+// on the first visit and on every later visit. cookie-consent-setup.js sets analytics_storage to
+// "denied" by default, so grant it here before the first hit; otherwise returning visitors are
+// sent as cookieless pings, which GA4 leaves out of its reports.
+
+gtag("js", new Date());
+gtag("config", "G-KN7PW3LYL8");
