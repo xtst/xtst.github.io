@@ -953,6 +953,18 @@
                   {% else %}
                     <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
                   {% endif %}
+                  {% comment %} A news item with `photo` and `photo_alt` in its front matter gets a "Photo" link, as in the talks. {% endcomment %}
+                  {% if item.photo %}
+                    ·
+                    <button
+                      class="photo-link"
+                      type="button"
+                      data-zoom="{{ item.photo | relative_url }}"
+                      data-alt="{{ item.photo_alt[L] | escape }}"
+                    >
+                      {{- t.photo -}}
+                    </button>
+                  {% endif %}
                 </span>
               </li>
             {% endfor %}
